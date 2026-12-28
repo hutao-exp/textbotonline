@@ -88,6 +88,7 @@ const tools = [
       const find = runtime.prompt("Find (exact text):");
       if (!find) return null;
       const replace = runtime.prompt("Replace with:");
+      if (replace === null) return null;
       return String(inputText ?? "").split(String(find)).join(String(replace ?? ""));
     },
   },
