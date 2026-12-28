@@ -21,8 +21,6 @@ import {
   extractText,
 } from "superbstring";
 import {
-  extractNumber,
-  formatNumbers,
   romanToDecimal,
   unixToDate,
   unixToTime,
@@ -37,6 +35,7 @@ import {
 } from "../../../../utils/text/sortLines";
 import { decimalToRomanNumeral } from "../../../../utils/text/decimalToRomanNumeral";
 import { convertToHashCode } from "../../../../utils/text/convertToHashCode";
+import { extractNumbers, formatNumbers } from "../../../../utils/text/numbers.mjs";
 
 function charFreqStr(text) {
   const json = frequencyOfString(text);
@@ -426,7 +425,7 @@ const tools = [
     requiresInput: true,
     applyTo: "outputOnly",
     transitions: { output: true },
-    execute: ({ inputText }) => extractNumber(inputText),
+    execute: ({ inputText }) => extractNumbers(inputText),
   },
   {
     id: "addPrefix",
