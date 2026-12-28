@@ -1,4 +1,6 @@
-import { memo } from "react";
+"use client";
+
+import { memo, useEffect, useState } from "react";
 import { siteData } from "../About/AboutData";
 import { BsShare } from "react-icons/bs";
 
@@ -27,7 +29,12 @@ function handleShareButton() {
 }
 
 const Footer = memo(function Footer({ mode }) {
-  const canShare = typeof navigator !== "undefined" && navigator.share;
+  // Start hidden so the first client render matches the server HTML, then
+  // show the button after mount where the Web Share API is available.
+  const [canShare, setCanShare] = useState(false);
+  useEffect(() => {
+    setCanShare(Boolean(navigator.share));
+  }, []);
 
   return (
     <footer className="border-t border-slate-200 py-8 text-sm dark:border-tbo-border/80">
