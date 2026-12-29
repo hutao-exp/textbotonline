@@ -16,8 +16,6 @@ import {
   rotate13Deg,
   encodeUri,
   decodeUri,
-  addPrefix,
-  addSuffix,
   extractText,
 } from "superbstring";
 import {
@@ -26,6 +24,7 @@ import {
   unixToTime,
 } from "number-pro";
 import { addLineNumbers } from "../../../../utils/text/addLineNumbers";
+import { addToEachLine } from "../../../../utils/text/addToEachLine.mjs";
 import { decodeBase64, encodeBase64 } from "../../../../utils/text/base64.mjs";
 import {
   sortLinesCaseInsensitive,
@@ -440,7 +439,7 @@ const tools = [
     transitions: { output: true },
     execute: ({ inputText }, runtime) => {
       const prefix = runtime.prompt("Enter the prefix:");
-      return addPrefix(inputText, prefix);
+      return addToEachLine(inputText, { prefix });
     },
   },
   {
@@ -456,7 +455,7 @@ const tools = [
     transitions: { output: true },
     execute: ({ inputText }, runtime) => {
       const suffix = runtime.prompt("Enter the suffix:");
-      return addSuffix(inputText, suffix);
+      return addToEachLine(inputText, { suffix });
     },
   },
   {
