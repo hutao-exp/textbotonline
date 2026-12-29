@@ -15,5 +15,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: node --test "src/**/*.test.mjs"
       - run: npm run typecheck
       - run: npm run build
